@@ -59,14 +59,12 @@ dates:
         web: 2025-01-14
 
 
-introAnimationDuration: 4
+introAnimationSeconds: 4
 
 default-theme:
     color: air
     brightness: dark
-    
-commonPages:
-    about: /About
+
 
 sidebar:
     headerImage:
