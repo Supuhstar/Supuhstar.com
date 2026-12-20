@@ -48,6 +48,24 @@ Our shared body, Ky, is home to about **{{ site.data.headmates.headmates | size 
 {% unless allOtherSystems == empty -%} Outside {{ primarySystem.name }} but also in the same body, you'll find {{ allOtherSystemsEnglishList }}. {% endunless %}
 
 
+### Skip to...
+
+<ul class="plain inline pills">
+{% if primarySystem -%}
+    <li><a href="#{{- primarySystem.name | slugify -}}" class="pill">{{- primarySystem.name }} (Primary system)</a></li>
+{%- endif %}
+{% if hostSubsystem -%}
+    <li><a href="#{{- hostSubsystem.name | slugify -}}" class="pill">{{- hostSubsystem.name }} (Hosts)</a></li>
+{%- endif %}
+{% if allOtherSystemNames -%}
+    {%- for name in allOtherSystemNames -%}
+    <li><a href="#{{- name | slugify -}}" class="pill">{{- name -}}</a></li>
+    {%- endfor -%}
+{%- endif %}
+</ul>
+
+
+
 {%- if site.data.headmates.groups and site.data.headmates.groups[0] %}
     {%- for group in site.data.headmates.groups %}
         {%- assign __parentGroupId = group.parent-group %}
@@ -74,7 +92,7 @@ Our shared body, Ky, is home to about **{{ site.data.headmates.headmates | size 
             {%- assign __headingLevel = 1 %}
             {%- assign __headingText = __thisGroupName %}
         {%- endif %}
-<h{{__headingLevel}}>{{ __headingText }}</h{{__headingLevel}}>
+<h{{__headingLevel}} id="{{ __thisGroupName | slugify }}">{{ __headingText }}</h{{__headingLevel}}>
 
         {%- if group.description-markdown %}
 <aside class="card">
